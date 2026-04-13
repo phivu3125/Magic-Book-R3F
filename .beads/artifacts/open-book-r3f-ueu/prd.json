@@ -1,0 +1,255 @@
+{
+  "beadId": "open-book-r3f-ueu",
+  "prdName": "r3f-hologram-spellbook-demo",
+  "tasks": [
+    {
+      "id": "setup-1",
+      "category": "setup",
+      "description": "Vite + React 19 + TypeScript project is initialized with all R3F dependencies installed and a minimal Canvas rendering a test cube.",
+      "steps": [
+        "npm run dev starts Vite dev server without errors",
+        "Browser shows a rotating test cube in a Canvas",
+        "npm run build completes without errors"
+      ],
+      "passes": false,
+      "metadata": {
+        "depends_on": [],
+        "parallel": true,
+        "conflicts_with": [],
+        "files": [
+          "package.json",
+          "tsconfig.json",
+          "vite.config.ts",
+          "index.html",
+          "src/main.tsx",
+          "src/App.tsx",
+          ".gitignore",
+          ".eslintrc.cjs"
+        ]
+      }
+    },
+    {
+      "id": "asset-1",
+      "category": "asset",
+      "description": "book.glb is optimized (tangents regenerated, Draco-compressed, textures converted to WebP) and placed in public/models/. A typed React component is generated via gltfjsx.",
+      "steps": [
+        "npx gltf-transform inspect public/models/book-optimized.glb shows Draco compression and WebP textures",
+        "Optimized GLB is ≤1.5MB",
+        "src/models/Book.tsx exists with proper TypeScript types and useGLTF import"
+      ],
+      "passes": false,
+      "metadata": {
+        "depends_on": ["setup-1"],
+        "parallel": false,
+        "conflicts_with": [],
+        "files": ["public/models/book-optimized.glb", "src/models/Book.tsx"]
+      }
+    },
+    {
+      "id": "scene-1",
+      "category": "scene",
+      "description": "The optimized book model renders in the R3F scene with correct materials, lighting, and camera setup.",
+      "steps": [
+        "Book model is visible in the scene with correct textures and materials",
+        "Camera is positioned at a 3/4 view angle",
+        "OrbitControls allow rotation around the book",
+        "No Three.js warnings in console"
+      ],
+      "passes": false,
+      "metadata": {
+        "depends_on": ["asset-1"],
+        "parallel": false,
+        "conflicts_with": [],
+        "files": ["src/scene/BookScene.tsx", "src/scene/lights.ts", "src/App.tsx"]
+      }
+    },
+    {
+      "id": "animation-1",
+      "category": "animation",
+      "description": "The book's embedded open animation plays on load (or trigger) and holds at the final open frame.",
+      "steps": [
+        "Book animates from closed to open state",
+        "Animation holds at the final frame (does not loop or reset)",
+        "Animation can be triggered programmatically via the sequence hook"
+      ],
+      "passes": false,
+      "metadata": {
+        "depends_on": ["scene-1"],
+        "parallel": false,
+        "conflicts_with": [],
+        "files": ["src/models/Book.tsx", "src/scene/controllers/useBookSequence.ts"]
+      }
+    },
+    {
+      "id": "vfx-1",
+      "category": "vfx",
+      "description": "A volumetric light beam rises from the open book center using a cone geometry with custom GLSL noise shader.",
+      "steps": [
+        "Beam appears at book center and extends upward",
+        "Beam uses animated noise/turbulence (visible movement)",
+        "AdditiveBlending is active (beam adds light, doesn't obscure)",
+        "No z-fighting with the book mesh"
+      ],
+      "passes": false,
+      "metadata": {
+        "depends_on": ["animation-1"],
+        "parallel": true,
+        "conflicts_with": [],
+        "files": [
+          "src/vfx/HologramRig.tsx",
+          "src/vfx/HologramBeam.tsx",
+          "src/vfx/materials/BeamMaterial.ts"
+        ]
+      }
+    },
+    {
+      "id": "vfx-2",
+      "category": "vfx",
+      "description": "A translucent glowing panel with scanlines and Fresnel edge glow floats within the beam.",
+      "steps": [
+        "Panel is visible within the beam volume",
+        "Scanlines scroll vertically across the panel surface",
+        "Fresnel effect creates brighter edges",
+        "Panel uses AdditiveBlending and depthWrite=false"
+      ],
+      "passes": false,
+      "metadata": {
+        "depends_on": ["animation-1"],
+        "parallel": true,
+        "conflicts_with": [],
+        "files": ["src/vfx/HologramPanel.tsx", "src/vfx/materials/HologramPanelMaterial.ts"]
+      }
+    },
+    {
+      "id": "vfx-3",
+      "category": "vfx",
+      "description": "Mystical rune symbols appear on or around the holographic panel.",
+      "steps": [
+        "Glyphs/runes are visible on or near the panel",
+        "Glyphs animate (pulse, rotate, shimmer)",
+        "Rendering uses AdditiveBlending and depthWrite=false"
+      ],
+      "passes": false,
+      "metadata": {
+        "depends_on": ["animation-1"],
+        "parallel": true,
+        "conflicts_with": [],
+        "files": ["src/vfx/GlyphLayer.tsx", "src/vfx/materials/GlyphMaterial.ts"]
+      }
+    },
+    {
+      "id": "vfx-4",
+      "category": "vfx",
+      "description": "Floating sparkle particles drift upward through the hologram beam volume.",
+      "steps": [
+        "Particles are visible floating upward through the beam",
+        "Particle count adjusts based on quality tier (desktop vs mobile)",
+        "Particles use additive blending and don't z-fight"
+      ],
+      "passes": false,
+      "metadata": {
+        "depends_on": ["animation-1"],
+        "parallel": true,
+        "conflicts_with": [],
+        "files": ["src/vfx/ParticleField.tsx", "src/hooks/useQualityTier.ts"]
+      }
+    },
+    {
+      "id": "animation-2",
+      "category": "animation",
+      "description": "The reveal sequence orchestrates: book opens → beam fades in → panel materializes → glyphs appear → particles start.",
+      "steps": [
+        "Layers appear in sequence (not all at once)",
+        "Each layer fades in smoothly with easing",
+        "Hologram enters idle loop after all layers are visible"
+      ],
+      "passes": false,
+      "metadata": {
+        "depends_on": ["vfx-1", "vfx-2", "vfx-3", "vfx-4"],
+        "parallel": false,
+        "conflicts_with": [],
+        "files": [
+          "src/scene/controllers/useBookSequence.ts",
+          "src/hooks/useAnimationSequence.ts",
+          "src/vfx/HologramRig.tsx"
+        ]
+      }
+    },
+    {
+      "id": "vfx-5",
+      "category": "vfx",
+      "description": "SelectiveBloom, ChromaticAberration, and Noise effects are applied. Bloom only affects hologram meshes.",
+      "steps": [
+        "Bloom is visible on hologram elements (beam, panel, glyphs glow)",
+        "Book mesh is NOT affected by bloom",
+        "ChromaticAberration is subtle (slight color fringing at edges)",
+        "Noise adds slight film grain",
+        "No significant fps drop from postprocessing (still ≥50fps)"
+      ],
+      "passes": false,
+      "metadata": {
+        "depends_on": ["animation-2"],
+        "parallel": false,
+        "conflicts_with": [],
+        "files": ["src/vfx/PostFX.tsx", "src/App.tsx"]
+      }
+    },
+    {
+      "id": "optimization-1",
+      "category": "optimization",
+      "description": "Mobile detection, adaptive quality, Suspense fallback, and final performance verification.",
+      "steps": [
+        "useQualityTier correctly detects mobile/desktop",
+        "Mobile mode reduces particle count and simplifies postprocessing",
+        "Suspense fallback shows while GLB loads",
+        "npm run build succeeds with zero errors",
+        "Scene runs at ≥50fps on developer's desktop",
+        "No console errors or Three.js warnings"
+      ],
+      "passes": false,
+      "metadata": {
+        "depends_on": ["vfx-5"],
+        "parallel": false,
+        "conflicts_with": [],
+        "files": [
+          "src/hooks/useQualityTier.ts",
+          "src/App.tsx",
+          "src/vfx/ParticleField.tsx",
+          "src/vfx/PostFX.tsx"
+        ]
+      }
+    }
+  ],
+  "context": {
+    "patterns": [
+      "R3F Canvas with ACESFilmicToneMapping, dpr=[1,2], performance={{ min: 0.5 }}",
+      "All hologram layers: depthWrite=false, AdditiveBlending, explicit renderOrder",
+      "useGLTF from drei with Draco enabled by default (CDN decoder)",
+      "Custom GLSL via drei shaderMaterial() helper for beam, panel, glyph materials",
+      "SelectiveBloom with selection refs to isolate bloom to hologram only"
+    ],
+    "keyFiles": [
+      "book.glb - Original 1.56MB book model with open animation",
+      "public/models/book-optimized.glb - Draco+WebP optimized output",
+      "src/models/Book.tsx - gltfjsx-generated typed component",
+      "src/vfx/HologramRig.tsx - Parent group for all VFX layers",
+      "src/scene/controllers/useBookSequence.ts - Sequence orchestrator"
+    ],
+    "nonGoals": [
+      "SSR / Next.js",
+      "KTX2/Basis textures",
+      "MeshTransmissionMaterial",
+      "GodRays postprocessing",
+      "Sound/audio",
+      "Unit/integration tests",
+      "CI/CD pipeline"
+    ]
+  },
+  "beadMetadata": {
+    "depends_on": [],
+    "parallel": true,
+    "conflicts_with": [],
+    "blocks": [],
+    "estimated_hours": 16
+  }
+}

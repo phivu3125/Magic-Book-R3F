@@ -1,0 +1,20 @@
+# Progress Log
+
+Bead: open-book-r3f-ueu
+Started: 2026-04-13
+
+## Codebase Patterns
+
+<!-- Consolidate reusable patterns here -->
+
+- R3F v9 required for React 19 (v8 = React 18 only)
+- All hologram layers: depthWrite=false, AdditiveBlending, explicit renderOrder
+- Draco tangent destruction: must run gltf-transform tangents BEFORE Draco
+- SelectiveBloom with selection refs to prevent bloom bleeding onto book
+- ACESFilmicToneMapping on Canvas for bloom to look correct
+- useGLTF in drei has Draco enabled by default (CDN decoder at gstatic.com)
+- No new THREE.* objects inside useFrame (allocate in useMemo or module scope)
+
+---
+
+<!-- Task logs below - APPEND ONLY -->
