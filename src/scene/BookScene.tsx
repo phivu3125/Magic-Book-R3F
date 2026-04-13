@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { Book, type BookHandle } from "@/models/Book";
 import { Lights } from "./lights";
 import { useBookSequence } from "./controllers/useBookSequence";
+import { HologramRig } from "@/vfx/HologramRig";
 
 export function BookScene() {
   const bookRef = useRef<BookHandle>(null);
@@ -46,6 +47,8 @@ export function BookScene() {
       <Suspense fallback={null}>
         <Book ref={bookRef} position={[0, 0, 0]} rotation={[0, 0, 0]} scale={1.5} />
       </Suspense>
+
+      <HologramRig sequence={sequence} />
 
       <OrbitControls
         makeDefault
