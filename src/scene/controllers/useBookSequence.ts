@@ -1,5 +1,5 @@
 import { useRef, useCallback, useState } from "react";
-import * as THREE from "three";
+import { easedProgress, easings } from "@/hooks/useAnimationSequence";
 
 export type SequencePhase =
   | "idle"
@@ -124,7 +124,8 @@ export function useBookSequence(options: UseBookSequenceOptions = {}): UseBookSe
     (layer: "beam" | "panel" | "glyphs" | "particles") => {
       if (!isLayerVisible(layer)) return 0;
       const elapsed = layerTimers.current[layer] ?? 0;
-      return THREE.MathUtils.clamp(elapsed / FADE_DURATION, 0, 1);
+      // Use easeOutQuad for smooth fade-in instead of linear
+      return easedProgress(elapsed, FADE_DURATION, easings.easeOutQuad);
     },
     [isLayerVisible],
   );
