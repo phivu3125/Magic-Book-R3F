@@ -1,4 +1,4 @@
-import { Suspense, useRef, useEffect, useCallback } from "react";
+import { useRef, useEffect, useCallback } from "react";
 import { useFrame } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
@@ -45,9 +45,7 @@ export function BookScene() {
     <>
       <Lights />
 
-      <Suspense fallback={null}>
-        <Book ref={bookRef} position={[0, 0, 0]} rotation={[0, 0, 0]} scale={1.5} />
-      </Suspense>
+      <Book ref={bookRef} position={[0, 0, 0]} rotation={[0, 0, 0]} scale={1.5} />
 
       <HologramRig sequence={sequence} />
 
