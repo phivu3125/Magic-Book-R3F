@@ -27,6 +27,7 @@ export function HologramBeam({ opacity = 1, visible = true }: HologramBeamProps)
         depthWrite={false}
         blending={THREE.AdditiveBlending}
         side={THREE.DoubleSide}
+        toneMapped={false}
       />
     </mesh>
   );

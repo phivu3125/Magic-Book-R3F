@@ -52,7 +52,7 @@ export const BeamMaterialImpl = shaderMaterial(
 
       float n = noise(vec2(vUv.x * 4.0, vUv.y * 3.0 - uTime * 0.5)) * 0.3 + 0.7;
 
-      gl_FragColor = vec4(uColor * n, alpha * uOpacity * n);
+      gl_FragColor = vec4(uColor * n * 2.0, alpha * uOpacity * n);
     }
   `,
 );

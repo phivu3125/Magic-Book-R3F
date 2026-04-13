@@ -50,7 +50,7 @@ export const HologramPanelMaterialImpl = shaderMaterial(
       float flicker = 0.97 + 0.03 * sin(uTime * 15.0 + sin(uTime * 3.0) * 2.0);
 
       float alpha = (0.15 + fresnel * 0.4) * scanline * edgeFade * vertFade * flicker * uOpacity;
-      gl_FragColor = vec4(uColor * (1.0 + fresnel * 0.5), alpha);
+      gl_FragColor = vec4(uColor * (1.0 + fresnel * 0.5) * 1.8, alpha);
     }
   `,
 );

@@ -33,6 +33,7 @@ export function HologramPanel({ opacity = 1, visible = true }: HologramPanelProp
         depthWrite={false}
         blending={THREE.AdditiveBlending}
         side={THREE.DoubleSide}
+        toneMapped={false}
       />
     </mesh>
   );

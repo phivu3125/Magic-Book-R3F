@@ -6,6 +6,7 @@ import { Book, type BookHandle } from "@/models/Book";
 import { Lights } from "./lights";
 import { useBookSequence } from "./controllers/useBookSequence";
 import { HologramRig } from "@/vfx/HologramRig";
+import { PostFX } from "@/vfx/PostFX";
 
 export function BookScene() {
   const bookRef = useRef<BookHandle>(null);
@@ -59,6 +60,8 @@ export function BookScene() {
         maxPolarAngle={Math.PI * 0.55}
         target={[0, 0.04, 0]}
       />
+
+      <PostFX />
     </>
   );
 }

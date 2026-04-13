@@ -72,6 +72,7 @@ export function GlyphLayer({ opacity = 1, visible = true }: GlyphLayerProps) {
               depthWrite={false}
               blending={THREE.AdditiveBlending}
               side={THREE.DoubleSide}
+              toneMapped={false}
             />
           </mesh>
         </Billboard>
