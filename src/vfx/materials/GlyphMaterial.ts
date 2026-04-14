@@ -160,7 +160,7 @@ export const GlyphMaterialImpl = shaderMaterial(
       float alpha = (shape + glow * 0.3) * uOpacity;
       alpha *= smoothstep(0.5, 0.35, length(vUv - 0.5));
 
-      gl_FragColor = vec4(uColor * (1.0 + glow * 0.4) * 2.0, alpha);
+      gl_FragColor = vec4(uColor * (1.0 + glow * 0.3) * 1.3, alpha);
     }
   `,
 );

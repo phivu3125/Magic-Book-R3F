@@ -6,17 +6,17 @@ import { type GlyphMaterial } from "@/vfx/materials/GlyphMaterial";
 import "@/vfx/materials/GlyphMaterial";
 
 interface GlyphLayerProps {
-  opacity?: number;
+  getOpacity?: () => number;
   visible?: boolean;
 }
 
-export function GlyphLayer({ opacity = 1, visible = true }: GlyphLayerProps) {
+export function GlyphLayer({ getOpacity, visible = true }: GlyphLayerProps) {
   const groupRef = useRef<THREE.Group>(null);
   const glyphRefs = useRef<Array<THREE.Mesh | null>>([]);
   const materialRefs = useRef<Array<GlyphMaterial | null>>([]);
 
   const glyphs = useMemo(() => {
-    const radius = 0.16;
+    const radius = 0.15;
     const baseY = 0.3;
 
     return Array.from({ length: 6 }, (_, i) => {
@@ -40,7 +40,7 @@ export function GlyphLayer({ opacity = 1, visible = true }: GlyphLayerProps) {
       const mat = materialRefs.current[i];
       if (mat) {
         mat.uTime = t;
-        mat.uOpacity = opacity;
+        mat.uOpacity = getOpacity ? getOpacity() : 1;
       }
 
       const mesh = glyphRefs.current[i];
@@ -67,7 +67,7 @@ export function GlyphLayer({ opacity = 1, visible = true }: GlyphLayerProps) {
                 materialRefs.current[i] = el;
               }}
               uGlyphIndex={glyph.index}
-              uOpacity={opacity}
+              uOpacity={1}
               transparent
               depthWrite={false}
               blending={THREE.AdditiveBlending}

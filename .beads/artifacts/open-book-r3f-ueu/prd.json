@@ -11,7 +11,7 @@
         "Browser shows a rotating test cube in a Canvas",
         "npm run build completes without errors"
       ],
-      "passes": false,
+      "passes": true,
       "metadata": {
         "depends_on": [],
         "parallel": true,
@@ -37,12 +37,17 @@
         "Optimized GLB is ≤1.5MB",
         "src/models/Book.tsx exists with proper TypeScript types and useGLTF import"
       ],
-      "passes": false,
+      "passes": true,
       "metadata": {
-        "depends_on": ["setup-1"],
+        "depends_on": [
+          "setup-1"
+        ],
         "parallel": false,
         "conflicts_with": [],
-        "files": ["public/models/book-optimized.glb", "src/models/Book.tsx"]
+        "files": [
+          "public/models/book-optimized.glb",
+          "src/models/Book.tsx"
+        ]
       }
     },
     {
@@ -55,12 +60,18 @@
         "OrbitControls allow rotation around the book",
         "No Three.js warnings in console"
       ],
-      "passes": false,
+      "passes": true,
       "metadata": {
-        "depends_on": ["asset-1"],
+        "depends_on": [
+          "asset-1"
+        ],
         "parallel": false,
         "conflicts_with": [],
-        "files": ["src/scene/BookScene.tsx", "src/scene/lights.ts", "src/App.tsx"]
+        "files": [
+          "src/scene/BookScene.tsx",
+          "src/scene/lights.ts",
+          "src/App.tsx"
+        ]
       }
     },
     {
@@ -72,12 +83,17 @@
         "Animation holds at the final frame (does not loop or reset)",
         "Animation can be triggered programmatically via the sequence hook"
       ],
-      "passes": false,
+      "passes": true,
       "metadata": {
-        "depends_on": ["scene-1"],
+        "depends_on": [
+          "scene-1"
+        ],
         "parallel": false,
         "conflicts_with": [],
-        "files": ["src/models/Book.tsx", "src/scene/controllers/useBookSequence.ts"]
+        "files": [
+          "src/models/Book.tsx",
+          "src/scene/controllers/useBookSequence.ts"
+        ]
       }
     },
     {
@@ -90,9 +106,11 @@
         "AdditiveBlending is active (beam adds light, doesn't obscure)",
         "No z-fighting with the book mesh"
       ],
-      "passes": false,
+      "passes": true,
       "metadata": {
-        "depends_on": ["animation-1"],
+        "depends_on": [
+          "animation-1"
+        ],
         "parallel": true,
         "conflicts_with": [],
         "files": [
@@ -112,12 +130,17 @@
         "Fresnel effect creates brighter edges",
         "Panel uses AdditiveBlending and depthWrite=false"
       ],
-      "passes": false,
+      "passes": true,
       "metadata": {
-        "depends_on": ["animation-1"],
+        "depends_on": [
+          "animation-1"
+        ],
         "parallel": true,
         "conflicts_with": [],
-        "files": ["src/vfx/HologramPanel.tsx", "src/vfx/materials/HologramPanelMaterial.ts"]
+        "files": [
+          "src/vfx/HologramPanel.tsx",
+          "src/vfx/materials/HologramPanelMaterial.ts"
+        ]
       }
     },
     {
@@ -129,12 +152,17 @@
         "Glyphs animate (pulse, rotate, shimmer)",
         "Rendering uses AdditiveBlending and depthWrite=false"
       ],
-      "passes": false,
+      "passes": true,
       "metadata": {
-        "depends_on": ["animation-1"],
+        "depends_on": [
+          "animation-1"
+        ],
         "parallel": true,
         "conflicts_with": [],
-        "files": ["src/vfx/GlyphLayer.tsx", "src/vfx/materials/GlyphMaterial.ts"]
+        "files": [
+          "src/vfx/GlyphLayer.tsx",
+          "src/vfx/materials/GlyphMaterial.ts"
+        ]
       }
     },
     {
@@ -146,12 +174,17 @@
         "Particle count adjusts based on quality tier (desktop vs mobile)",
         "Particles use additive blending and don't z-fight"
       ],
-      "passes": false,
+      "passes": true,
       "metadata": {
-        "depends_on": ["animation-1"],
+        "depends_on": [
+          "animation-1"
+        ],
         "parallel": true,
         "conflicts_with": [],
-        "files": ["src/vfx/ParticleField.tsx", "src/hooks/useQualityTier.ts"]
+        "files": [
+          "src/vfx/ParticleField.tsx",
+          "src/hooks/useQualityTier.ts"
+        ]
       }
     },
     {
@@ -163,9 +196,14 @@
         "Each layer fades in smoothly with easing",
         "Hologram enters idle loop after all layers are visible"
       ],
-      "passes": false,
+      "passes": true,
       "metadata": {
-        "depends_on": ["vfx-1", "vfx-2", "vfx-3", "vfx-4"],
+        "depends_on": [
+          "vfx-1",
+          "vfx-2",
+          "vfx-3",
+          "vfx-4"
+        ],
         "parallel": false,
         "conflicts_with": [],
         "files": [
@@ -186,12 +224,17 @@
         "Noise adds slight film grain",
         "No significant fps drop from postprocessing (still ≥50fps)"
       ],
-      "passes": false,
+      "passes": true,
       "metadata": {
-        "depends_on": ["animation-2"],
+        "depends_on": [
+          "animation-2"
+        ],
         "parallel": false,
         "conflicts_with": [],
-        "files": ["src/vfx/PostFX.tsx", "src/App.tsx"]
+        "files": [
+          "src/vfx/PostFX.tsx",
+          "src/App.tsx"
+        ]
       }
     },
     {
@@ -206,9 +249,11 @@
         "Scene runs at ≥50fps on developer's desktop",
         "No console errors or Three.js warnings"
       ],
-      "passes": false,
+      "passes": true,
       "metadata": {
-        "depends_on": ["vfx-5"],
+        "depends_on": [
+          "vfx-5"
+        ],
         "parallel": false,
         "conflicts_with": [],
         "files": [

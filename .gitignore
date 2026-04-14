@@ -33,3 +33,9 @@ yarn-error.log*
 .opencode/memory.db
 .opencode/memory.db-shm
 .opencode/memory.db-wal
+
+# TypeScript build info
+tsconfig.tsbuildinfo
+
+# OpenCode config
+.opencode/

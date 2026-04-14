@@ -10,6 +10,8 @@ export const HologramPanelMaterialImpl = shaderMaterial(
     uScanlineCount: 80,
     uScanlineSpeed: 0.5,
     uFresnelPower: 2,
+    uMap: null as THREE.Texture | null,
+    uUseMap: 0,
   },
   /* glsl */ `
     varying vec2 vUv;
@@ -35,22 +37,35 @@ export const HologramPanelMaterialImpl = shaderMaterial(
     uniform float uScanlineCount;
     uniform float uScanlineSpeed;
     uniform float uFresnelPower;
+    uniform sampler2D uMap;
+    uniform float uUseMap;
 
     void main() {
-      float scanline = sin((vUv.y * uScanlineCount + uTime * uScanlineSpeed) * 3.14159) * 0.5 + 0.5;
-      scanline = smoothstep(0.3, 0.7, scanline) * 0.15 + 0.85;
-
       vec3 viewDir = normalize(-vViewPosition);
       vec3 normal = normalize(vNormal);
       float fresnel = pow(1.0 - abs(dot(viewDir, normal)), uFresnelPower);
 
-      float edgeFade = smoothstep(0.0, 0.08, vUv.x) * smoothstep(1.0, 0.92, vUv.x);
-      float vertFade = smoothstep(0.0, 0.05, vUv.y) * smoothstep(1.0, 0.95, vUv.y);
+      float edgeFade = smoothstep(0.0, 0.06, vUv.x) * smoothstep(1.0, 0.94, vUv.x);
+      float vertFade = smoothstep(0.0, 0.04, vUv.y) * smoothstep(1.0, 0.96, vUv.y);
 
-      float flicker = 0.97 + 0.03 * sin(uTime * 15.0 + sin(uTime * 3.0) * 2.0);
+      vec3 baseColor = uColor;
+      float baseAlpha = 0.12 + fresnel * 0.3;
 
-      float alpha = (0.15 + fresnel * 0.4) * scanline * edgeFade * vertFade * flicker * uOpacity;
-      gl_FragColor = vec4(uColor * (1.0 + fresnel * 0.5) * 1.8, alpha);
+      if (uUseMap > 0.5) {
+        // Texture mode: no scanline, no flicker, just the image
+        vec4 texColor = texture2D(uMap, vUv);
+        baseColor = texColor.rgb;
+        baseAlpha = texColor.a;
+        float alpha = baseAlpha * edgeFade * vertFade * uOpacity;
+        gl_FragColor = vec4(baseColor, alpha);
+      } else {
+        // Plain hologram mode: scanline + flicker
+        float scanline = sin((vUv.y * uScanlineCount + uTime * uScanlineSpeed) * 3.14159) * 0.5 + 0.5;
+        float scanlineEffect = smoothstep(0.3, 0.7, scanline) * 0.15 + 0.85;
+        float flicker = 0.97 + 0.03 * sin(uTime * 15.0 + sin(uTime * 3.0) * 2.0);
+        float alpha = baseAlpha * scanlineEffect * edgeFade * vertFade * flicker * uOpacity;
+        gl_FragColor = vec4(baseColor * (1.0 + fresnel * 0.3) * 1.2, alpha);
+      }
     }
   `,
 );
@@ -68,6 +83,8 @@ declare module "@react-three/fiber" {
       uScanlineCount?: number;
       uScanlineSpeed?: number;
       uFresnelPower?: number;
+      uMap?: THREE.Texture | null;
+      uUseMap?: number;
     };
   }
 }
